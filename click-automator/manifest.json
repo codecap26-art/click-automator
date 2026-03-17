@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Click Automator",
+  "version": "1.0",
+  "description": "Macro-based click recording and sequential playback automation.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://ps.bitsathy.ac.in/*", "https://accounts.google.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["styles.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
